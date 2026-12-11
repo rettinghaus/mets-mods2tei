@@ -65,3 +65,22 @@ indent-style = "space"
 quote-style = "preserve"
 line-ending = "auto"
 docstring-code-line-length = "dynamic"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+addopts = [
+    "--cov=mets_mods2tei",
+    "--cov-report=term-missing",
+    "--cov-report=xml",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["mets_mods2tei"]
+
+[tool.coverage.report]
+omit = [
+    "*/tests/*",
+    "*/__init__.py",
+]
