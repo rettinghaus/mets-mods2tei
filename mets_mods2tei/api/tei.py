@@ -1207,12 +1207,9 @@ class Tei:
                 # If div is not explicitly a document type, check if its children look like document or container units
                 if any(ct in DOCUMENT_TYPES or ct in CONTAINER_TYPES for ct in child_types):
                     is_container = True
-                elif not any(ct in SECTION_TYPES for ct in child_types):
-                    # Check if children have metadata or struct_links while parent does not
-                    if div.get_ADMID() is None and div.get_DMDID() is None:
+                elif not any(ct in SECTION_TYPES for ct in child_types) and div.get_ADMID() is None and div.get_DMDID() is None:
                         parent_has_links = mets and bool(mets.get_struct_links(div.get_ID()))
-                        if not parent_has_links:
-                            if any(c.get_ADMID() or c.get_DMDID() or (mets and mets.get_struct_links(c.get_ID())) for c in child_divs):
+                        if not parent_has_links and any(c.get_ADMID() or c.get_DMDID() or (mets and mets.get_struct_links(c.get_ID())) for c in child_divs):
                                 is_container = True
 
             if is_container:
